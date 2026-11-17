@@ -1,6 +1,22 @@
-# Bookmark Manager - Production-Ready Web Application
+<p align="center">
+  <img src="docs/banner.svg" alt="Bookmark Manager: Django, PostgreSQL, Redis, Nginx, Docker, Kubernetes" width="100%">
+</p>
 
-A full-stack Django bookmark management application demonstrating modern containerization, deployment, and DevOps practices.
+<p align="center">
+  <a href="https://github.com/AbdulMuhaiminKhan/bookmark-manager/actions/workflows/ci-cd.yml"><img alt="CI/CD" src="https://github.com/AbdulMuhaiminKhan/bookmark-manager/actions/workflows/ci-cd.yml/badge.svg"></a>
+  <img alt="Django" src="https://img.shields.io/badge/Django-4.2-092E20?style=flat-square&logo=django&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white">
+  <img alt="Nginx" src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square">
+</p>
+
+<p align="center">
+  A production-style Django bookmark manager built to practise the full DevOps path:<br>
+  containers, a reverse proxy, caching, CI/CD, backups and Kubernetes manifests.
+</p>
 
 ## Architecture
 
@@ -44,7 +60,7 @@ A full-stack Django bookmark management application demonstrating modern contain
 
 ```bash
 # Clone repository
-git clone <repo-url>
+git clone https://github.com/AbdulMuhaiminKhan/bookmark-manager.git
 cd bookmark-manager
 
 # Create environment file
@@ -492,4 +508,4 @@ For issues, questions, or improvements:
 
 ---
 
-
+<p align="center">Built by <a href="https://github.com/AbdulMuhaiminKhan">Abdul Muhaimin Khan</a></p>
