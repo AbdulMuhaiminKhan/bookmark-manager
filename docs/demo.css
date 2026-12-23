@@ -1,0 +1,21 @@
+/* Only for the demo page. style.css is a copy of bookmarks/core/static/core/style.css. */
+.app{margin-bottom:0}
+.demo{width:min(1180px,100% - 40px);margin-inline:auto}
+.demo section{padding-top:80px}
+.demo h2{font-size:clamp(1.8rem,3.6vw,2.7rem);color:var(--cover)}
+.demo p{max-width:64ch;margin-top:14px;font-size:1.125rem}
+.trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin-top:32px}
+.trip li{padding:20px 20px 24px;border-top:10px solid var(--edge);color:var(--soft)}
+.trip li + li{border-left:1px solid var(--edge)}
+.trip h3{font:700 1.3rem/1.2 var(--head)}
+.trip p{font-size:1.02rem;margin-top:8px}
+.trip .used{border-top-color:var(--ribbon);background:var(--page);color:var(--ink)}
+.demo .button{margin-top:8px}
+.demo footer{padding:80px 0 36px;color:var(--soft)}
+@media (max-width:760px){
+  .demo section{padding-top:56px}
+  .trip{grid-template-columns:minmax(0,1fr)}
+  .trip li{border-top-width:0;border-left:10px solid var(--edge);padding:14px 18px}
+  .trip li + li{border-left:10px solid var(--edge);border-top:1px solid var(--edge)}
+  .trip .used,.trip li.used + li.used,.trip li + li.used{border-left-color:var(--ribbon)}
+}

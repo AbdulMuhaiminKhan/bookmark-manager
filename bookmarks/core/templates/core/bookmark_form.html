@@ -1,15 +1,19 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Bookmark</title>
-</head>
-<body>
-    <h1>Add a New Bookmark</h1>
+{% extends 'core/base.html' %}
+{% block title %}{% if object %}Edit bookmark{% else %}Add bookmark{% endif %}{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>{% if object %}Edit bookmark{% else %}Add a bookmark{% endif %}</h2>
     <form method="post">
         {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Add Bookmark</button>
+        {{ form.non_field_errors }}
+        <label>Address {{ form.url }}</label>
+        {{ form.url.errors }}
+        <label>Title {{ form.title }}</label>
+        {{ form.title.errors }}
+        <div class="row">
+            <button class="button" type="submit">Save bookmark</button>
+            <a class="plain" href="{% url 'bookmark-list' %}">Cancel</a>
+        </div>
     </form>
-    <p><a href="{% url 'bookmark-list' %}">Back to Bookmarks</a></p>
-</body>
-</html>
+</section>
+{% endblock %}
