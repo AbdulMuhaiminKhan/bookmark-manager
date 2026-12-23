@@ -22,7 +22,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Create a non-root user
-RUN useradd -m appuser && chown -R appuser:appuser /app
+# staticfiles and media must exist here: new Docker volumes copy their owner from the image.
+RUN mkdir -p staticfiles media && useradd -m appuser && chown -R appuser:appuser /app
 USER appuser
 
 # Collect static files and run migrations via entrypoint script later
