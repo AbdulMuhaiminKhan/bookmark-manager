@@ -38,7 +38,7 @@ kubectl get svc nginx -n bookmark-manager
 - **Init Containers:** Run migrations + collect static files
 - **Probes:** Health endpoints (`/health/`, `/ready/`, `/live/`)
 - **HPA:** Auto-scales 3-10 replicas based on CPU/memory
-- **Service:** `django:8000` (internal)
+- **Service:** `web:8000` (internal)
 
 ### Reverse Proxy (Nginx)
 - **Type:** Deployment (2 replicas)
@@ -57,7 +57,7 @@ kubectl logs -f deployment/django -n bookmark-manager
 kubectl scale deployment django --replicas=5 -n bookmark-manager
 
 # Port forward for debugging
-kubectl port-forward svc/django 8000:8000 -n bookmark-manager
+kubectl port-forward svc/web 8000:8000 -n bookmark-manager
 
 # Check HPA status
 kubectl get hpa -n bookmark-manager
@@ -79,6 +79,7 @@ data:
   DEBUG: "0"           # Set to "0" for production
   DB_HOST: postgres
   REDIS_URL: redis://redis:6379/0
+  ALLOWED_HOSTS: example.com   # your domain or load balancer address
 ```
 
 ## Secrets
@@ -125,7 +126,7 @@ kubectl patch hpa django-hpa -p '{"spec":{"maxReplicas":20}}' -n bookmark-manage
 
 ## Networking
 
-- Pods communicate internally via DNS: `postgres:5432`, `redis:6379`, `django:8000`
+- Pods communicate internally via DNS: `postgres:5432`, `redis:6379`, `web:8000`
 - External access: via `nginx` LoadBalancer service
 - All communication inside cluster (no external exposure except through nginx)
 

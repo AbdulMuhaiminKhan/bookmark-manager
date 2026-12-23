@@ -1,18 +1,50 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Bookmark Manager</title>
-</head>
-<body>
-    <h1>My Bookmarks</h1>
-    <p><a href="{% url 'bookmark-add' %}">Add New Bookmark</a></p>
-    <ul>
+{% extends 'core/base.html' %}
+{% block cover %}
+<form method="post" action="{% url 'bookmark-add' %}">
+    {% csrf_token %}
+    <label>Address <input type="url" name="url" placeholder="https://" maxlength="200" required></label>
+    <label>Title <input type="text" name="title" maxlength="200" required></label>
+    <div><button class="button" type="submit">Save bookmark</button></div>
+</form>
+{% endblock %}
+{% block content %}
+<section class="shelf" aria-label="Your bookmarks">
+    <div class="tools">
+        <form method="get" role="search">
+            {% if favorites %}<input type="hidden" name="favorites" value="1">{% endif %}
+            <input type="search" name="q" value="{{ query }}" aria-label="Search titles and addresses" placeholder="Search titles and addresses">
+            <button class="button" type="submit">Search</button>
+        </form>
+        <nav class="tabs" aria-label="Show">
+            <a href="{% url 'bookmark-list' %}"{% if not favorites %} aria-current="page"{% endif %}>All</a>
+            <a href="{% url 'bookmark-list' %}?favorites=1"{% if favorites %} aria-current="page"{% endif %}>Favorites</a>
+        </nav>
+    </div>
+    {% if bookmarks %}
+    <ul class="marks">
         {% for bookmark in bookmarks %}
-            <li><a href="{{ bookmark.url }}">{{ bookmark.title }}</a> (added {{ bookmark.created_at }})</li>
-        {% empty %}
-            <li>No bookmarks yet.</li>
+        <li>
+            <form class="flagbox" method="post" action="{% url 'bookmark-favorite' bookmark.pk %}">
+                {% csrf_token %}
+                <button class="flag" type="submit" aria-pressed="{{ bookmark.favorite|yesno:'true,false' }}" aria-label="Favorite: {{ bookmark.title }}"></button>
+            </form>
+            <div class="what">
+                <a href="{{ bookmark.url }}" rel="noopener noreferrer">{{ bookmark.title }}</a>
+                <p>{{ bookmark.domain }}, saved {{ bookmark.created_at|date:"j F Y" }}</p>
+            </div>
+            <div class="acts">
+                <a class="plain" href="{% url 'bookmark-edit' bookmark.pk %}" aria-label="Edit {{ bookmark.title }}">Edit</a>
+                <a class="plain" href="{% url 'bookmark-delete' bookmark.pk %}" aria-label="Delete {{ bookmark.title }}">Delete</a>
+            </div>
+        </li>
         {% endfor %}
     </ul>
-    <p>Cache status: The list updates every 60 seconds (Redis caching).</p>
-</body>
-</html>
+    {% elif query %}
+    <p class="empty">Nothing matches “{{ query }}”. Try part of the address instead.</p>
+    {% elif favorites %}
+    <p class="empty">No favorites yet. Pull a ribbon next to any bookmark to add one.</p>
+    {% else %}
+    <p class="empty">No bookmarks yet. Paste an address on the cover to save your first.</p>
+    {% endif %}
+</section>
+{% endblock %}

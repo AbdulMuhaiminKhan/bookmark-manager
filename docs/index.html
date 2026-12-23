@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmark Manager, live demo</title>
+<meta name="description" content="Save, search and favorite bookmarks, and see which part of the production setup answers each click.">
+<meta property="og:title" content="Bookmark Manager">
+<meta property="og:description" content="A Django app with nginx, PostgreSQL, Redis, Docker and Kubernetes around it. Try it in the browser.">
+<meta property="og:image" content="https://abdulmuhaiminkhan.github.io/bookmark-manager/preview.png">
+<meta name="theme-color" content="#6b0f2e">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+  <div class="app">
+    <div class="cover">
+      <h1>Bookmarks</h1>
+      <p>Save a page now, find it again later.</p>
+      <form id="form">
+        <label>Address <input type="url" name="url" placeholder="https://" maxlength="200" required></label>
+        <label>Title <input type="text" name="title" maxlength="200" required></label>
+        <div class="row"><button class="button" id="save">Save bookmark</button><button class="plain" type="button" id="cancel" hidden>Cancel</button></div>
+      </form>
+    </div>
+    <section class="shelf" aria-label="Your bookmarks">
+      <div class="tools">
+        <form id="search" role="search">
+          <input type="search" name="q" aria-label="Search titles and addresses" placeholder="Search titles and addresses">
+          <button class="button">Search</button>
+        </form>
+        <nav class="tabs" aria-label="Show"><a href="#all" aria-current="page">All</a><a href="#favorites">Favorites</a></nav>
+      </div>
+      <ul class="marks" id="marks"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+  </div>
+  <div class="demo">
+    <section aria-live="polite">
+      <h2 id="did">Opening the list</h2>
+      <p>In the real app, that click goes through these four services. The marked ones did some work.</p>
+      <ol class="trip" id="trip">
+        <li data-part="nginx"><h3>nginx</h3><p></p></li>
+        <li data-part="django"><h3>Django</h3><p></p></li>
+        <li data-part="redis"><h3>Redis</h3><p></p></li>
+        <li data-part="postgres"><h3>PostgreSQL</h3><p></p></li>
+      </ol>
+    </section>
+    <section>
+      <h2>A small app with the full setup around it</h2>
+      <p>I built it to practise everything that surrounds a web app: containers, a reverse proxy, caching, backups, tests against a real database on every push, and Kubernetes manifests.</p>
+      <p>This demo keeps your bookmarks in your own browser and talks to no server. The real one starts with <code>docker compose up</code>.</p>
+      <p><a class="button" href="https://github.com/AbdulMuhaiminKhan/bookmark-manager">Get the code</a></p>
+    </section>
+    <footer><p>Made by <a href="https://abdulmuhaiminkhan.github.io/portfolio/">Abdul Muhaimin Khan</a> in Berlin</p></footer>
+  </div>
+</main>
+<noscript><p class="demo">The demo needs JavaScript. The Django app on GitHub works without it.</p></noscript>
+<script src="demo.js"></script>
+</body>
+</html>

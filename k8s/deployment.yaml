@@ -173,6 +173,7 @@ data:
   DB_NAME: bookmarks
   DB_USER: postgres
   REDIS_URL: redis://redis:6379/0
+  ALLOWED_HOSTS: ""  # add your domain or the load balancer's address
   DEBUG: "0"
 ---
 # Django Secret
@@ -246,8 +247,11 @@ spec:
           mountPath: /app/staticfiles
         livenessProbe:
           httpGet:
-            path: /health/
+            path: /live/
             port: 8000
+            httpHeaders:
+            - name: Host
+              value: localhost  # a pod IP is not in ALLOWED_HOSTS
           initialDelaySeconds: 30
           periodSeconds: 10
           timeoutSeconds: 5
@@ -255,6 +259,9 @@ spec:
           httpGet:
             path: /ready/
             port: 8000
+            httpHeaders:
+            - name: Host
+              value: localhost  # a pod IP is not in ALLOWED_HOSTS
           initialDelaySeconds: 10
           periodSeconds: 5
           timeoutSeconds: 3
@@ -273,7 +280,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: django
+  name: web  # the name nginx.conf proxies to
   namespace: bookmark-manager
 spec:
   type: ClusterIP
@@ -313,12 +320,18 @@ spec:
           httpGet:
             path: /
             port: 80
+            httpHeaders:
+            - name: Host
+              value: localhost
           initialDelaySeconds: 10
           periodSeconds: 10
         readinessProbe:
           httpGet:
             path: /
             port: 80
+            httpHeaders:
+            - name: Host
+              value: localhost
           initialDelaySeconds: 5
           periodSeconds: 5
         resources:
